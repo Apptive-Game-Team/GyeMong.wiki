@@ -76,11 +76,11 @@
             * param: 
                 * action (ActionCode): 눌린 액션 코드입니다
 ```
-  public class TestClass : MonoBehaviour, IKeyInputListener {
+  public class TestClass : MonoBehaviour, IInputListener {
     void Start(){
         InputManager.Instance.SetInputListener(this);
     }
-    void IKeyInputListener.OnKey(ActionCode action) {
+    void IInputListener.OnKey(ActionCode action) {
         if (action == ActionCode.SelectClick){
             // SelectClick 실행 시에 실행 되어야하는 코드
         }
