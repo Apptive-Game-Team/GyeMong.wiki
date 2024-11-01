@@ -1,4 +1,4 @@
-# InputManager
+* # InputManager
     * Description
         * 입력을 관리하고, 키 상태 확인, 키 매핑 관리, 키 이벤트에 대한 리스너 알림 기능을 제공합니다.
     * Method
@@ -58,9 +58,7 @@
             * param: 
                 * listener (IInputListener): 추가할 리스너입니다.
 
----
-
-# IInputListener (interface)
+* # IInputListener (interface)
     * method
         * ### void OnKeyDown(ActionCode action)
             * description
@@ -77,7 +75,7 @@
                 * 지정된 액션이 떼어졌을 때 호출됩니다.
             * param: 
                 * action (ActionCode): 눌린 액션 코드입니다
-    * ```
+```
   public class TestClass : MonoBehaviour, IKeyInputListener {
     void Start(){
         InputManager.Instance.SetInputListener(this);
@@ -87,5 +85,5 @@
             // SelectClick 실행 시에 실행 되어야하는 코드
         }
     }
-}
-    ```
+    }
+```
