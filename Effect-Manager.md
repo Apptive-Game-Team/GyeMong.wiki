@@ -1,4 +1,4 @@
-# Event Manager
+# Effect Manager
 * 기능
     * Hurt Effect, 카메라 진동 등의 이벤트를 쉽게 호출할 수 있도록 합니다.
 * 사용 방법
