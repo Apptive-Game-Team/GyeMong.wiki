@@ -16,8 +16,6 @@ EventObject 클래스는 Unity에서 InteractableObject를 상속받아 특정 �
 
 * eventSequence (List<Event>):
     * 트리거 조건이 충족되었을 때 실행될 Event 객체들의 리스트입니다.
-
-## 이벤트 루프를 실행하는 코루틴에 대한 참조를 저장합니다.
 ### 메서드
 
 * EventLoop()
@@ -30,3 +28,99 @@ EventObject 클래스는 Unity에서 InteractableObject를 상속받아 특정 �
 
 * KillEvent()
     * 현재 실행 중인 이벤트 루프 코루틴이 있다면 이를 중지합니다.
+
+# Event
+이 문서는 Unity에서 사용할 수 있는 Event 추상 클래스와 다양한 Event 서브클래스들에 대한 설명을 제공합니다. 각 Event 클래스는 특정 기능을 수행하며, 이벤트 시퀀스를 통해 다양한 효과와 상호작용을 쉽게 구현할 수 있도록 돕습니다.
+
+### Event 클래스 계층 구조
+Event는 추상 클래스이며, execute() 메서드를 통해 각 서브클래스에서 고유한 동작을 정의합니다. 다양한 이벤트를 정의하여 게임 내에서 상호작용과 효과를 처리할 수 있습니다.
+---
+### Event
+* 설명: 모든 이벤트 클래스의 기본이 되는 추상 클래스입니다.
+* 메서드:
+    * execute(): 각 서브클래스에서 고유한 기능을 수행하도록 오버라이드됩니다.
+---
+### HurtEffectEvent
+* 설명: 특정 양만큼 캐릭터에게 피해 효과를 주는 이벤트입니다.
+* 필드:
+    * amount (float): 피해량.
+* 메서드:
+    * execute(): EffectManager의 HurtEffect 메서드를 호출하여 피해 효과를 실행합니다.
+---
+### ShakeCameraEvent
+* 설명: 카메라 흔들림 효과를 제공하는 이벤트입니다.
+* 필드:
+    * time (float): 카메라가 흔들릴 시간.
+* 메서드:
+    * execute(): EffectManager의 ShakeCamera 메서드를 호출하여 흔들림 효과를 실행합니다.
+---
+### WarpPortalEvent
+* 설명: 지정된 포탈로 이동하는 이벤트입니다.
+* 필드:
+    * portalID (PortalID): 이동할 포탈의 ID.
+* 메서드:
+    * execute(): PortalManager의 TransitScene 메서드를 호출하여 포탈 이동을 수행합니다.
+---
+### DelayEvent
+* 설명: 지정된 시간만큼 지연을 발생시키는 이벤트입니다.
+* 필드:
+    * delayTime (float): 지연 시간.
+* 메서드:
+    * execute(): WaitForSeconds를 사용해 delayTime만큼 대기합니다.
+---
+### FadeInEvent
+* 설명: 화면 페이드 인 효과를 주는 이벤트입니다.
+* 메서드:
+    * execute(): EffectManager의 FadeIn 메서드를 호출하여 페이드 인 효과를 실행합니다.
+---
+### FadeOutEvent
+* 설명: 화면 페이드 아웃 효과를 주는 이벤트입니다.
+* 메서드:
+    * execute(): EffectManager의 FadeOut 메서드를 호출하여 페이드 아웃 효과를 실행합니다.
+---
+### SoundEvent
+* 설명: 사운드를 재생하거나 중지하는 이벤트입니다.
+* 필드:
+    * soundObject (SoundObject): 재생하거나 중지할 사운드 객체.
+    * playOrStop (PlayOrStop): 사운드를 재생할지, 멈출지 결정합니다. (PLAY 또는 STOP)
+    * soundName (string): 특정 사운드 이름을 설정할 수 있습니다.
+* 메서드:
+    * execute(): playOrStop에 따라 soundObject를 재생하거나 중지합니다.
+---
+### BGMEvent
+* 설명: 배경음악(BGM)을 재생하는 이벤트입니다.
+* 필드:
+    * bgmName (string): 재생할 BGM 이름.
+* 메서드:
+    * execute(): SoundManager에서 BGM 객체를 가져와 BGM을 재생합니다.
+---
+### StopEvent
+* 설명: 특정 EventObject의 이벤트 시퀀스를 중지시키는 이벤트입니다.
+* 필드:
+    * targetObject (EventObject): 이벤트를 중지할 대상 객체.
+* 메서드:
+    * execute(): targetObject의 KillEvent 메서드를 호출하여 이벤트를 중지합니다.
+---
+### NestedEventEvent
+* 설명: 다른 여러 Event 객체들을 순차적으로 실행하는 이벤트입니다.
+* 필드:
+    * events (List<Event>): 실행할 이벤트 리스트.
+* 메서드:
+    * execute(): events 리스트 내의 각 이벤트를 순차적으로 실행합니다.
+---
+### ConditionalEvent
+* 설명: 특정 조건을 확인하고, 조건에 따라 서로 다른 이벤트를 실행하는 이벤트입니다.
+* 필드:
+    * condition (Condition): 확인할 조건.
+    * eventInTrue (Event): 조건이 참일 경우 실행할 이벤트.
+    * eventInFalse (Event): 조건이 거짓일 경우 실행할 이벤트.
+* 메서드:
+    * execute(): condition을 확인하여 참일 경우 eventInTrue, 거짓일 경우 eventInFalse를 실행합니다.
+---
+### ConditionalLoopEvent
+* 설명: 조건이 참인 동안 반복 실행하는 이벤트입니다.
+* 필드:
+    * condition (Condition): 확인할 조건.
+    * loopBodyevent (Event): 조건이 참일 동안 반복적으로 실행할 이벤트.
+* 메서드:
+    * execute(): condition이 참일 동안 loopBodyevent를 반복하여 실행합니다.
