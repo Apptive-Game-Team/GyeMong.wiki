@@ -28,7 +28,7 @@ EventObject 클래스는 Unity에서 InteractableObject를 상속받아 특정 �
 
 * KillEvent()
     * 현재 실행 중인 이벤트 루프 코루틴이 있다면 이를 중지합니다.
-
+---
 # Event
 이 문서는 Unity에서 사용할 수 있는 Event 추상 클래스와 다양한 Event 서브클래스들에 대한 설명을 제공합니다. 각 Event 클래스는 특정 기능을 수행하며, 이벤트 시퀀스를 통해 다양한 효과와 상호작용을 쉽게 구현할 수 있도록 돕습니다.
 
@@ -124,3 +124,28 @@ EventObject 클래스는 Unity에서 InteractableObject를 상속받아 특정 �
     * loopBodyevent (Event): 조건이 참일 동안 반복적으로 실행할 이벤트.
 * 메서드:
     * execute(): condition이 참일 동안 loopBodyevent를 반복하여 실행합니다.
+---
+# Condition
+Condition 클래스는 게임 내에서 특정 조건을 확인하는 역할을 하며, ConditionalEvent와 같은 이벤트 클래스에서 조건에 따라 행동을 결정할 수 있도록 도와줍니다. 이 문서는 Condition 추상 클래스와 여러 서브클래스들의 역할과 사용법을 설명합니다.
+---
+### Condition
+* Condition은 추상 클래스이며, Check() 메서드를 통해 조건의 참/거짓 여부를 반환합니다. 다양한 서브클래스를 통해 복잡한 논리 조건을 구현할 수 있습니다.
+
+### Condition
+* 설명: 모든 조건 클래스의 기본이 되는 추상 클래스입니다.
+* 메서드:
+    * Check(): 각 서브클래스에서 구현하며, 조건이 참인지 거짓인지 확인하는 논리를 반환합니다.
+---
+### BoolCondition
+* 설명: 단순히 bool 값 하나로 조건의 참/거짓을 설정하는 조건 클래스입니다.
+* 필드:
+    * condition (bool): 조건의 참/거짓 값을 나타내는 논리값.
+* 메서드:
+    * Check(): condition의 값을 반환합니다.
+---
+### NotCondition
+* 설명: 다른 Condition 객체의 결과를 반대로 바꾸는 조건 클래스입니다.
+* 필드:
+    * condition (Condition): 반전시킬 대상 조건.
+* 메서드:
+    * Check(): condition의 결과를 반전하여 반환합니다. condition.Check()가 참일 경우 거짓을, 거짓일 경우 참을 반환합니다.
