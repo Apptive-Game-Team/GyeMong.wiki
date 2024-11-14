@@ -126,7 +126,7 @@ EventObject 클래스는 Unity에서 InteractableObject를 상속받아 특정 �
     * execute(): condition이 참일 동안 loopBodyevent를 반복하여 실행합니다.
 ---
 # Condition
-Condition 클래스는 게임 내에서 특정 조건을 확인하는 역할을 하며, ConditionalEvent와 같은 이벤트 클래스에서 조건에 따라 행동을 결정할 수 있도록 도와줍니다. 이 문서는 Condition 추상 클래스와 여러 서브클래스들의 역할과 사용법을 설명합니다.
+* Condition 클래스는 게임 내에서 특정 조건을 확인하는 역할을 하며, ConditionalEvent와 같은 이벤트 클래스에서 조건에 따라 행동을 결정할 수 있도록 도와줍니다. 이 문서는 Condition 추상 클래스와 여러 서브클래스들의 역할과 사용법을 설명합니다.
 ---
 ### Condition
 * Condition은 추상 클래스이며, Check() 메서드를 통해 조건의 참/거짓 여부를 반환합니다. 다양한 서브클래스를 통해 복잡한 논리 조건을 구현할 수 있습니다.
